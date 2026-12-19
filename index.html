@@ -34,35 +34,26 @@
 </main>
 <footer class="footer">JoshMedia Studio · Video + Audio Combiner</footer>
 </div>
-<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.min.js"></script>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 const videoInput=$('videoFile'),audioInput=$('audioFile'),combine=$('combine');
-let ffmpeg=null,loading=null,outputUrl=null,busy=false;
+let ffmpeg=null,loading=null,outputUrl=null,busy=false,workerBlob=null,coreBlob=null,wasmBlob=null;
 function setStatus(message,error=false){$('status').textContent=message;$('status').className='status'+(error?' error':'')}
 function setProgress(show,label='Preparing…',value=0){$('progressWrap').style.display=show?'block':'none';$('progressText').textContent=label;$('percent').textContent=Math.round(value)+'%';$('bar').style.width=value+'%'}
 function fileLabel(file){return file?file.name+' · '+(file.size/1024/1024).toFixed(1)+' MB':'No file selected'}
 function update(){const v=videoInput.files[0],a=audioInput.files[0];$('videoName').textContent=fileLabel(v);$('audioName').textContent=fileLabel(a);combine.disabled=!v||!a||busy;$('result').style.display='none';$('preview').style.display='none';if(outputUrl){URL.revokeObjectURL(outputUrl);outputUrl=null}}
 videoInput.addEventListener('change',update);audioInput.addEventListener('change',update);
-async function getEngine(){if(ffmpeg)return ffmpeg;if(loading)return loading;if(!window.FFmpeg)throw new Error('The FFmpeg library did not load. Refresh the page and try again.');loading=(async()=>{setStatus('Loading video processing engine… This may take a moment.');const {createFFmpeg,fetchFile}=FFmpeg;const engine=createFFmpeg({log:false,corePath:'https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js'});engine.setProgress(({ratio})=>{const percent=Math.max(0,Math.min(99,ratio*100));setProgress(true,'Combining video and audio…',percent)});await engine.load();ffmpeg=engine;return engine})();try{return await loading}catch(e){loading=null;throw e}}
-combine.addEventListener('click',async()=>{if(busy)return;const video=videoInput.files[0],audio=audioInput.files[0];if(!video||!audio)return;busy=true;combine.disabled=true;$('result').style.display='none';$('preview').style.display='none';setProgress(true,'Loading processor…',0);
-let vName='input_video',aName='input_audio',outName='joshmedia-combined.mp4';
-try{
-const engine=await getEngine();const {fetchFile}=FFmpeg;
-setStatus('Reading your files…');setProgress(true,'Reading files…',2);
-engine.FS('writeFile',vName,await fetchFile(video));engine.FS('writeFile',aName,await fetchFile(audio));
-setStatus('Combining your video and audio. Please wait…');setProgress(true,'Combining video and audio…',5);
-const args=['-i',vName,'-i',aName,'-map','0:v:0','-map','1:a:0','-c:v','libx264','-preset','ultrafast','-crf','23','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',outName];
-await engine.run(...args);
-const data=engine.FS('readFile',outName);const blob=new Blob([data.buffer],{type:'video/mp4'});if(!blob.size)throw new Error('The output file was empty.');
-outputUrl=URL.createObjectURL(blob);$('preview').src=outputUrl;$('preview').style.display='block';$('preview').load();$('download').href=outputUrl;$('resultInfo').textContent='File size: '+(blob.size/1024/1024).toFixed(2)+' MB · MP4 format';$('result').style.display='block';setProgress(true,'Finished!',100);setStatus('Successfully combined! Preview your video or download it below.');
-try{engine.FS('unlink',vName);engine.FS('unlink',aName);engine.FS('unlink',outName)}catch{}
-}catch(error){setProgress(false);setStatus('Could not combine these files: '+(error&&error.message?error.message:String(error)),true)}
+async function asBlobURL(url,type){const response=await fetch(url);if(!response.ok)throw new Error('Could not download processing file ('+response.status+'): '+url.split('/').pop());return URL.createObjectURL(new Blob([await response.arrayBuffer()],{type}))}
+async function getEngine(){if(ffmpeg)return ffmpeg;if(loading)return loading;loading=(async()=>{setStatus('Loading single-thread video processor…');if(!window.FFmpegWASM||!window.FFmpegWASM.FFmpeg)throw new Error('The FFmpeg library did not load. Refresh the page and try again.');const core='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';const lib='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd';coreBlob=await asBlobURL(core+'/ffmpeg-core.js','text/javascript');wasmBlob=await asBlobURL(core+'/ffmpeg-core.wasm','application/wasm');workerBlob=await asBlobURL(lib+'/814.ffmpeg.js','text/javascript');const engine=new FFmpegWASM.FFmpeg();engine.on('progress',({progress})=>{const pct=Math.max(0,Math.min(99,progress*100));setProgress(true,'Combining video and audio…',pct)});await engine.load({coreURL:coreBlob,wasmURL:wasmBlob,classWorkerURL:workerBlob});ffmpeg=engine;return engine})();try{return await loading}catch(e){loading=null;throw e}}
+combine.addEventListener('click',async()=>{if(busy)return;const video=videoInput.files[0],audio=audioInput.files[0];if(!video||!audio)return;busy=true;combine.disabled=true;$('result').style.display='none';$('preview').style.display='none';setProgress(true,'Loading processor…',0);const vName='input_video',aName='input_audio',outName='joshmedia-combined.mp4';
+try{const engine=await getEngine();setStatus('Reading your files…');setProgress(true,'Reading files…',2);await engine.writeFile(vName,new Uint8Array(await video.arrayBuffer()));await engine.writeFile(aName,new Uint8Array(await audio.arrayBuffer()));setStatus('Combining your video and audio. Please wait…');setProgress(true,'Combining video and audio…',5);const args=['-i',vName,'-i',aName,'-map','0:v:0'];if($('muteOriginal').checked){args.push('-map','1:a:0')}else{args.push('-map','0:a?','-map','1:a:0')}args.push('-c:v','libx264','-preset','ultrafast','-crf','23','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',outName);await engine.exec(args);const data=await engine.readFile(outName);const blob=new Blob([data.buffer],{type:'video/mp4'});if(!blob.size)throw new Error('The output file was empty.');outputUrl=URL.createObjectURL(blob);$('preview').src=outputUrl;$('preview').style.display='block';$('preview').load();$('download').href=outputUrl;$('resultInfo').textContent='File size: '+(blob.size/1024/1024).toFixed(2)+' MB · MP4 format';$('result').style.display='block';setProgress(true,'Finished!',100);setStatus('Successfully combined! Preview your video or download it below.');for(const name of [vName,aName,outName]){try{await engine.deleteFile(name)}catch{}}}
+catch(error){setProgress(false);setStatus('Could not combine these files: '+(error&&error.message?error.message:String(error)),true)}
 finally{busy=false;combine.disabled=!(videoInput.files[0]&&audioInput.files[0])}
 });
 $('clear').addEventListener('click',()=>{if(busy)return;videoInput.value='';audioInput.value='';update();setProgress(false);setStatus('Files cleared. Select new files to begin.')});
-window.addEventListener('beforeunload',()=>{if(outputUrl)URL.revokeObjectURL(outputUrl)});
+window.addEventListener('beforeunload',()=>{if(outputUrl)URL.revokeObjectURL(outputUrl);for(const url of [workerBlob,coreBlob,wasmBlob])if(url)URL.revokeObjectURL(url)});
 })();
 </script>
 </body>
