@@ -1,60 +1,234 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b12">
-<title>JoshMedia Studio — Video + Audio Combiner</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Josh HTML Compiler</title>
+
 <style>
-:root{color-scheme:dark;--bg:#090b12;--panel:#141b2b;--line:#303b54;--text:#f4f6fb;--muted:#a3aec2;--purple:#9270ff;--green:#83e0b5;--red:#ff9eae}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0,#29204b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}.shell{max-width:920px;margin:auto;padding:28px 18px 55px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#b49aff,#6945ee);display:grid;place-items:center;font-size:23px}.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:2px 0}.pill{font-size:12px;color:var(--green);border:1px solid #285a49;background:#10251f;padding:6px 10px;border-radius:30px}.hero,.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#171e30,#101522)}.hero{padding:28px;box-shadow:0 18px 60px #0004}.eyebrow{color:#c2afff;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h2{font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-1px;margin:9px 0}.sub{color:var(--muted);max-width:650px;margin:0 0 22px}.files{display:grid;grid-template-columns:1fr 1fr;gap:13px}.file-card{background:#0d1320;border:1px solid #35415a;border-radius:15px;padding:16px;min-width:0}.file-card h3{margin:0 0 5px;font-size:15px}.file-card p{margin:0 0 14px;color:var(--muted);font-size:12px}.file-input{display:block;width:100%;font-size:12px;color:var(--muted)}.file-input::file-selector-button{border:1px solid #514477;background:#292044;color:#eee7ff;border-radius:9px;padding:9px 11px;margin-right:9px;cursor:pointer}.filename{margin-top:10px;color:var(--green);font-size:12px;overflow-wrap:anywhere;min-height:18px}.options{display:flex;align-items:center;gap:9px;margin:17px 0;color:#c8d0df;font-size:13px}.options input{accent-color:var(--purple);width:16px;height:16px}.primary,.secondary{font:inherit;cursor:pointer;border-radius:11px;font-weight:750}.primary{border:0;padding:13px 19px;background:linear-gradient(135deg,#a58aff,#704cff);color:white}.primary:disabled{opacity:.45;cursor:not-allowed}.secondary{border:1px solid #3a4760;background:#222e43;color:#edf0fa;padding:10px 14px;text-decoration:none;display:inline-block}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{font-size:13px;color:var(--green);margin-top:14px;min-height:21px}.status.error{color:var(--red)}.progress-wrap{display:none;margin-top:13px}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:6px}.track{height:9px;background:#273149;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#8b6bff,#a78bfa);transition:width .15s}.panel{padding:18px;margin-top:15px}.panel h3{font-size:15px;margin:0 0 9px}.notice{margin-top:16px;padding:14px 16px;border-radius:13px;background:#171d2a;border:1px solid #303c51;color:#b8c3d6;font-size:12px}.notice strong{color:#f0f2fa}.footer{text-align:center;color:#69768d;font-size:11px;margin-top:25px}#preview{display:none;width:100%;max-height:380px;background:#05070c;border-radius:12px;margin-top:12px}.result{display:none;margin-top:14px;padding:15px;background:#10251f;border:1px solid #285a49;border-radius:13px}.result strong{display:block;margin-bottom:5px}.result p{margin:0 0 12px;color:#b8c9c0;font-size:12px}@media(max-width:650px){.shell{padding:18px 13px 40px}.hero{padding:21px 17px}.files{grid-template-columns:1fr}.top{align-items:flex-start}.pill{max-width:140px;text-align:center}}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #11111b;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #1e1e2e;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #8250df;
+}
+
+header h1 {
+    margin: 0;
+    color: #b58aff;
+}
+
+main {
+    padding: 20px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #8250df;
+    color: white;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #a371f7;
+}
+
+.clear {
+    background: #d34b61;
+}
+
+.download {
+    background: #238636;
+}
+
+.editor-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.panel {
+    background: #1e1e2e;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #38384a;
+}
+
+.panel h2 {
+    font-size: 16px;
+    padding: 12px;
+    margin: 0;
+    background: #29293b;
+}
+
+textarea {
+    width: 100%;
+    height: 550px;
+    resize: vertical;
+    border: none;
+    outline: none;
+    padding: 15px;
+    background: #151520;
+    color: #c9d1d9;
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+iframe {
+    width: 100%;
+    height: 550px;
+    background: white;
+    border: none;
+}
+
+.status {
+    padding: 10px;
+    color: #a6adc8;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚡ Josh HTML Compiler</h1>
+    <p>Write HTML. Compile. Preview.</p>
+</header>
+
+<main>
+
+    <div class="toolbar">
+        <button onclick="compileHTML()">▶ Compile HTML</button>
+        <button onclick="copyHTML()">📋 Copy HTML</button>
+        <button class="download" onclick="downloadHTML()">⬇ Download HTML</button>
+        <button class="clear" onclick="clearHTML()">🗑 Clear</button>
+    </div>
+
+    <div class="editor-layout">
+
+        <div class="panel">
+            <h2>💻 HTML Code Editor</h2>
+            <textarea id="code" spellcheck="false" placeholder="Write your HTML code here..."><!DOCTYPE html>
+<html>
+<head>
+<title>My Website</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #eee;
+    padding: 50px;
+}
+h1 {
+    color: purple;
+}
 </style>
 </head>
 <body>
-<div class="shell">
-<header class="top"><div class="brand"><div class="logo">🎬</div><div><h1>JoshMedia Studio</h1><p>Video + Audio Combiner</p></div></div><span class="pill">● Runs in your browser</span></header>
-<main>
-<section class="hero">
-<div class="eyebrow">Simple media editing</div>
-<h2>Put your audio<br>onto your video.</h2>
-<p class="sub">Choose a video and an audio track. JoshMedia Studio will combine them into one MP4 file.</p>
-<div class="files">
-<div class="file-card"><h3>🎥 1. Choose your video</h3><p>The video you want to use.</p><input class="file-input" id="videoFile" type="file" accept="video/*"><div class="filename" id="videoName">No video selected</div></div>
-<div class="file-card"><h3>🎵 2. Choose your audio</h3><p>The music, voice or sound you want to add.</p><input class="file-input" id="audioFile" type="file" accept="audio/*"><div class="filename" id="audioName">No audio selected</div></div>
-</div>
-<div class="options"><input id="muteOriginal" type="checkbox" checked><label for="muteOriginal">Replace the video's original audio with my selected audio</label></div>
-<div class="actions"><button class="primary" id="combine" disabled>Combine video + audio</button><button class="secondary" id="clear" type="button">Clear files</button></div>
-<div class="status" id="status" role="status" aria-live="polite">Select both files to get started.</div>
-<div class="progress-wrap" id="progressWrap"><div class="progress-label"><span id="progressText">Preparing…</span><span id="percent">0%</span></div><div class="track"><div class="bar" id="bar"></div></div></div>
-<video id="preview" controls playsinline></video>
-<div class="result" id="result"><strong>✓ Your combined video is ready</strong><p id="resultInfo"></p><a class="secondary" id="download" download="joshmedia-combined.mp4">Download MP4</a></div>
-</section>
-<section class="panel"><h3>How it works</h3><p style="margin:0;color:var(--muted);font-size:13px">1. Select a video file. 2. Select an audio file. 3. Press Combine. 4. Preview and download your finished MP4. Your files are processed on your device and are not uploaded to a server.</p></section>
-<div class="notice"><strong>Compatibility:</strong> This tool uses FFmpeg in your browser and needs an internet connection to load the processing engine the first time. Large files may take a while and use significant memory. If a file format is unsupported by your browser's FFmpeg build, try a common MP4 video and MP3, WAV or M4A audio file. Keep this tab open until processing finishes.</div>
+
+<h1>Hello World!</h1>
+<p>My first compiled webpage.</p>
+
+</body>
+</html></textarea>
+            <div class="status" id="status">Ready to compile.</div>
+        </div>
+
+        <div class="panel">
+            <h2>🌐 Website Preview</h2>
+            <iframe id="preview" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+        </div>
+
+    </div>
+
 </main>
-<footer class="footer">JoshMedia Studio · Video + Audio Combiner</footer>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.min.js"></script>
+
 <script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id);
-const videoInput=$('videoFile'),audioInput=$('audioFile'),combine=$('combine');
-let ffmpeg=null,loading=null,outputUrl=null,busy=false,workerBlob=null,coreBlob=null,wasmBlob=null;
-function setStatus(message,error=false){$('status').textContent=message;$('status').className='status'+(error?' error':'')}
-function setProgress(show,label='Preparing…',value=0){$('progressWrap').style.display=show?'block':'none';$('progressText').textContent=label;$('percent').textContent=Math.round(value)+'%';$('bar').style.width=value+'%'}
-function fileLabel(file){return file?file.name+' · '+(file.size/1024/1024).toFixed(1)+' MB':'No file selected'}
-function update(){const v=videoInput.files[0],a=audioInput.files[0];$('videoName').textContent=fileLabel(v);$('audioName').textContent=fileLabel(a);combine.disabled=!v||!a||busy;$('result').style.display='none';$('preview').style.display='none';if(outputUrl){URL.revokeObjectURL(outputUrl);outputUrl=null}}
-videoInput.addEventListener('change',update);audioInput.addEventListener('change',update);
-async function asBlobURL(url,type){const response=await fetch(url);if(!response.ok)throw new Error('Could not download processing worker ('+response.status+'): '+url.split('/').pop());return URL.createObjectURL(new Blob([await response.arrayBuffer()],{type}))}
-async function getEngine(){if(ffmpeg)return ffmpeg;if(loading)return loading;loading=(async()=>{setStatus('Loading single-thread video processor…');if(!window.FFmpegWASM||!window.FFmpegWASM.FFmpeg)throw new Error('The FFmpeg library did not load. Refresh the page and try again.');const core='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';const lib='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd';workerBlob=await asBlobURL(lib+'/814.ffmpeg.js','text/javascript');const engine=new FFmpegWASM.FFmpeg();engine.on('progress',({progress})=>{const pct=Math.max(0,Math.min(99,progress*100));setProgress(true,'Combining video and audio…',pct)});await engine.load({coreURL:core+'/ffmpeg-core.js',wasmURL:core+'/ffmpeg-core.wasm',classWorkerURL:workerBlob});ffmpeg=engine;return engine})();try{return await loading}catch(e){loading=null;throw e}}
-combine.addEventListener('click',async()=>{if(busy)return;const video=videoInput.files[0],audio=audioInput.files[0];if(!video||!audio)return;busy=true;combine.disabled=true;$('result').style.display='none';$('preview').style.display='none';setProgress(true,'Loading processor…',0);const vName='input_video',aName='input_audio',outName='joshmedia-combined.mp4';
-try{const engine=await getEngine();setStatus('Reading your files…');setProgress(true,'Reading files…',2);await engine.writeFile(vName,new Uint8Array(await video.arrayBuffer()));await engine.writeFile(aName,new Uint8Array(await audio.arrayBuffer()));setStatus('Combining your video and audio. Please wait…');setProgress(true,'Combining video and audio…',5);const args=['-i',vName,'-i',aName,'-map','0:v:0'];if($('muteOriginal').checked){args.push('-map','1:a:0')}else{args.push('-map','0:a?','-map','1:a:0')}args.push('-c:v','libx264','-preset','ultrafast','-crf','23','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',outName);await engine.exec(args);const data=await engine.readFile(outName);const blob=new Blob([data.buffer],{type:'video/mp4'});if(!blob.size)throw new Error('The output file was empty.');outputUrl=URL.createObjectURL(blob);$('preview').src=outputUrl;$('preview').style.display='block';$('preview').load();$('download').href=outputUrl;$('resultInfo').textContent='File size: '+(blob.size/1024/1024).toFixed(2)+' MB · MP4 format';$('result').style.display='block';setProgress(true,'Finished!',100);setStatus('Successfully combined! Preview your video or download it below.');for(const name of [vName,aName,outName]){try{await engine.deleteFile(name)}catch{}}}
-catch(error){setProgress(false);setStatus('Could not combine these files: '+(error&&error.message?error.message:String(error)),true)}
-finally{busy=false;combine.disabled=!(videoInput.files[0]&&audioInput.files[0])}
-});
-$('clear').addEventListener('click',()=>{if(busy)return;videoInput.value='';audioInput.value='';update();setProgress(false);setStatus('Files cleared. Select new files to begin.')});
-window.addEventListener('beforeunload',()=>{if(outputUrl)URL.revokeObjectURL(outputUrl);for(const url of [workerBlob,coreBlob,wasmBlob])if(url)URL.revokeObjectURL(url)});
-})();
+const editor = document.getElementById("code");
+const preview = document.getElementById("preview");
+const statusText = document.getElementById("status");
+
+function compileHTML() {
+    const html = editor.value;
+
+    const doc = preview.contentDocument;
+    doc.open();
+    doc.write(html);
+    doc.close();
+
+    statusText.textContent =
+        "✓ HTML compiled successfully!";
+}
+
+function copyHTML() {
+    navigator.clipboard.writeText(editor.value)
+        .then(() => {
+            statusText.textContent = "✓ HTML copied!";
+        })
+        .catch(() => {
+            statusText.textContent = "Could not copy HTML.";
+        });
+}
+
+function downloadHTML() {
+    const blob = new Blob(
+        [editor.value],
+        { type: "text/html" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "my-website.html";
+    link.click();
+
+    URL.revokeObjectURL(url);
+    statusText.textContent = "✓ HTML downloaded!";
+}
+
+function clearHTML() {
+    if (confirm("Clear all HTML code?")) {
+        editor.value = "";
+        preview.srcdoc = "";
+        statusText.textContent = "Editor cleared.";
+    }
+}
+
+compileHTML();
 </script>
+
 </body>
 </html>
